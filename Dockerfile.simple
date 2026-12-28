@@ -1,0 +1,40 @@
+# Simple Dockerfile that works reliably
+FROM maven:3.8.6-openjdk-11-slim AS builder
+
+WORKDIR /app
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+
+COPY src ./src
+RUN mvn clean compile -B -q
+RUN mvn dependency:copy-dependencies -DoutputDirectory=target/lib -B -q
+
+# Runtime stage
+FROM openjdk:11-jre-slim
+
+RUN apt-get update && apt-get install -y \
+    curl \
+    netcat \
+    sqlite3 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy built application
+COPY --from=builder /app/target/classes ./target/classes
+COPY --from=builder /app/target/lib ./target/lib
+
+# Create directories
+RUN mkdir -p /app/data /app/logs
+
+# Copy startup script
+COPY start-simple.sh .
+RUN chmod +x start-simple.sh
+
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:8080/health || exit 1
+
+CMD ["./start-simple.sh"]

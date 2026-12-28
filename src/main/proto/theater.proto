@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package theater;
+
+option java_package = "com.tutorialspoint.theater";
+option java_outer_classname = "TheaterProtos";
+
+message Theater {
+  string name = 1;
+  string address = 2;
+  int32 total_capacity = 3;
+  int64 mobile = 4;
+  float base_ticket_price = 5;
+  bool drive_in = 6;
+  
+  enum PaymentSystem {
+    CASH = 0;
+    CREDIT_CARD = 1;
+    DEBIT_CARD = 2;
+    APP = 3;
+  }
+  
+  PaymentSystem payment_system = 7;
+  repeated string snacks = 8;
+  map<string, int32> movie_ticket_price = 9;
+}

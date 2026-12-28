@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package incident;
+
+option java_package = "com.tutorialspoint.incident";
+option java_outer_classname = "IncidentProtos";
+
+message CyberIncident {
+  string incident_id = 1;
+  string description = 2;
+  Severity severity = 3;
+  int64 timestamp = 4;
+  string reporter = 5;
+  
+  enum Severity {
+    LOW = 0;
+    MEDIUM = 1;
+    HIGH = 2;
+    CRITICAL = 3;
+  }
+}

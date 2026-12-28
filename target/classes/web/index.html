@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Incident Reporter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cyber Incident Reporter</h1>
+            <p>Submit and track cybersecurity incidents</p>
+        </header>
+
+        <!-- Incident Submission Form -->
+        <section class="form-section">
+            <h2>Submit New Incident</h2>
+            <form id="incident-form">
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea 
+                        id="description" 
+                        name="description" 
+                        required 
+                        maxlength="1000"
+                        placeholder="Describe the cybersecurity incident..."
+                        rows="4"
+                    ></textarea>
+                    <div class="char-counter">
+                        <span id="char-count">0</span>/1000 characters
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Severity Level *</label>
+                    <select id="severity" name="severity" required>
+                        <option value="">Select severity level</option>
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HIGH">High</option>
+                        <option value="CRITICAL">Critical</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reporter">Reporter Email</label>
+                    <input 
+                        type="email" 
+                        id="reporter" 
+                        name="reporter" 
+                        placeholder="your.email@company.com"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn">Submit Incident</button>
+                    <button type="reset" id="reset-btn">Clear Form</button>
+                </div>
+            </form>
+
+            <!-- Success/Error Messages -->
+            <div id="message-area" class="message-area"></div>
+        </section>
+
+        <!-- Incident List -->
+        <section class="list-section">
+            <h2>Incident Reports</h2>
+            
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <label for="severity-filter">Filter by Severity:</label>
+                <select id="severity-filter">
+                    <option value="">All Severities</option>
+                    <option value="CRITICAL">Critical</option>
+                    <option value="HIGH">High</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="LOW">Low</option>
+                </select>
+                <button id="refresh-btn">Refresh</button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading hidden">Loading incidents...</div>
+
+            <!-- Incidents Table -->
+            <div class="table-container">
+                <table id="incidents-table">
+                    <thead>
+                        <tr>
+                            <th>Incident ID</th>
+                            <th>Severity</th>
+                            <th>Description</th>
+                            <th>Reporter</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incidents-tbody">
+                        <!-- Incidents will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state hidden">
+                <p>No incidents found.</p>
+                <p>Submit your first incident using the form above.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
